@@ -995,15 +995,9 @@ function init() {
   fill.position.set(-10, 15, -5); scene.add(fill);
   scene.add(new THREE.HemisphereLight(0x87CEEB, 0x444444, 0.5));
 
-  // HUD y objetivos
+  // Solo objetivos y crosshair durante loading
   createTargets();
   createCrosshair();
-  createLivesHUD();
-  createAmmoHUD();
-  createControlsHUD();
-  createLightFogControlsHUD();
-  createLevelHUD();
-  createMinimap();
   
   // Aplicar configuración inicial del nivel
   applyLevelEnvironment();
@@ -1167,11 +1161,84 @@ function hideLoadingScreen() {
           loadingScreen.parentNode.removeChild(loadingScreen);
           loadingScreen = null;
         }
-        const canvas = document.getElementById('c');
-        if (canvas) canvas.style.display = 'block';
+        showGameRules();
       } catch {}
     }, 500);
   }
+}
+
+function showGameRules() {
+  const rulesScreen = document.createElement('div');
+  rulesScreen.id = 'game-rules';
+  rulesScreen.style.cssText = `
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+    color: #00ffff; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; z-index: 1000;
+    font-family: 'Orbitron', 'Courier New', monospace;
+  `;
+  
+  rulesScreen.innerHTML = `
+    <div style="max-width: 600px; text-align: center; padding: 40px;">
+      <h1 style="font-size: 48px; margin-bottom: 30px; color: #00ff00; text-shadow: 0 0 20px #00ff00;">ALIEN HUNTER</h1>
+      
+      <div style="background: rgba(0,0,0,0.7); padding: 30px; border-radius: 15px; border: 2px solid #00ffff; margin-bottom: 30px;">
+        <h2 style="color: #ff6b6b; margin-bottom: 20px; font-size: 24px;">🎯 OBJETIVO</h2>
+        <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px;">Elimina todos los aliens en 3 niveles progresivos. Sobrevive y completa la misión.</p>
+        
+        <h2 style="color: #4ecdc4; margin-bottom: 15px; font-size: 20px;">🎮 CONTROLES</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; text-align: left;">
+          <div>🏃 WASD - Mover</div>
+          <div>🖱️ Mouse - Apuntar</div>
+          <div>🔫 Click - Disparar</div>
+          <div>🔄 R - Recargar</div>
+          <div>🚀 Espacio - Saltar</div>
+          <div>🎯 B - Ir al techo</div>
+        </div>
+        
+        <h2 style="color: #feca57; margin: 20px 0 15px 0; font-size: 20px;">📊 NIVELES</h2>
+        <div style="font-size: 14px; text-align: left;">
+          <div>🌅 Nivel 1: Día normal (10 aliens)</div>
+          <div>🌙 Nivel 2: Noche oscura (15 aliens)</div>
+          <div>🌫️ Nivel 3: Niebla densa (20 aliens)</div>
+        </div>
+      </div>
+      
+      <button id="start-game-btn" style="
+        padding: 15px 40px; font-size: 20px; font-weight: bold;
+        background: linear-gradient(45deg, #00ff00, #00aa00);
+        color: #000; border: none; border-radius: 25px;
+        cursor: pointer; font-family: 'Orbitron', monospace;
+        box-shadow: 0 0 20px rgba(0,255,0,0.5);
+        transition: all 0.3s ease;
+      " onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+        ⚡ INICIAR MISIÓN ⚡
+      </button>
+    </div>
+  `;
+  
+  document.body.appendChild(rulesScreen);
+  
+  document.getElementById('start-game-btn').addEventListener('click', () => {
+    playSyntheticMenuSound();
+    rulesScreen.style.opacity = '0';
+    rulesScreen.style.transition = 'opacity 0.5s';
+    setTimeout(() => {
+      if (rulesScreen.parentNode) {
+        rulesScreen.parentNode.removeChild(rulesScreen);
+      }
+      const canvas = document.getElementById('c');
+      if (canvas) canvas.style.display = 'block';
+      
+      // Crear HUDs después de las reglas
+      createLivesHUD();
+      createAmmoHUD();
+      createControlsHUD();
+      createLightFogControlsHUD();
+      createLevelHUD();
+      createMinimap();
+    }, 500);
+  });
 }
 async function loadAllAssets() {
   await loadEnvironment();
