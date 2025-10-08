@@ -1,0 +1,162 @@
+/* ====== Tema Bootstrap (solo CSS vars, no toca JS) ====== */
+:root{
+  /* Colores base del tema */
+  --bs-body-bg: #0b0e13;
+  --bs-body-color: #e6edf3;
+  --bs-emphasis-color-rgb: 255,255,255;
+
+  --bs-primary: #22d3ee;
+  --bs-primary-rgb: 34,211,238;
+  --bs-secondary: #2b3344;
+  --bs-success: #22c55e;
+  --bs-danger: #ef4444;
+  --bs-warning: #facc15;
+  --bs-info: #38bdf8;
+
+  --panel: rgba(16,19,28,.72);
+  --panel-strong: rgba(16,19,28,.90);
+  --panel-border: rgba(255,255,255,.12);
+  --muted: #a8b3c7;
+  --radius: 16px;
+
+  /* Tipografía */
+  --bs-font-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Helvetica Neue", "Noto Sans";
+}
+
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+body{
+  margin:0;
+  color:var(--bs-body-color);
+  background:
+    radial-gradient(1100px 800px at 15% 8%, #121827 0%, #0b0e13 62%) fixed,
+    radial-gradient(900px 700px at 90% 10%, #0b1220 0%, #0b0e13 70%) fixed;
+  font-family: var(--bs-font-sans-serif);
+}
+
+/* Canvas ocupa todo */
+#c{ display:block; width:100%; height:100%; }
+
+/* ====== Bloqueo Pointer Lock ====== */
+.blocker{
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background: radial-gradient(70% 70% at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,.8));
+  z-index: 1200;
+}
+.blocker.hidden{ display:none; }
+.blocker-text{
+  background: var(--panel-strong);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+.blocker-text small{ color: var(--muted); font-weight: 600; }
+
+/* ====== Tarjetas HUD (creadas por JS) ====== */
+#controls-hud.card,
+#lightfog-controls-hud.card{
+  position: fixed;
+  background: var(--panel) !important;
+  border: 1px solid var(--panel-border) !important;
+  color: var(--bs-body-color);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 60px rgba(0,0,0,.35);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  padding: 0 !important;
+  overflow: hidden;
+}
+#controls-hud{ left:16px; bottom:16px; }
+#lightfog-controls-hud{ left:16px; bottom:150px; }
+@media (max-height: 680px){ #lightfog-controls-hud{ bottom:120px; } }
+
+#controls-hud .card-body,
+#lightfog-controls-hud .card-body{ padding: 12px 14px !important; }
+
+#controls-hud .card-title,
+#lightfog-controls-hud .card-title{
+  display:flex; align-items:center; gap:.5rem;
+  margin:0 0 8px 0 !important;
+  font-weight:700; font-size:14px;
+}
+
+#controls-hud .card-title .bi,
+#lightfog-controls-hud .card-title .bi{
+  color: var(--bs-primary);
+}
+
+/* Líneas bonitas tipo list-group */
+#controls-hud small,
+#lightfog-controls-hud small{
+  display:block;
+  font-size: 13px;
+  color: #cfd6e4;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+#lightfog-controls-hud small + small,
+#controls-hud small + small{ margin-top:4px; }
+
+/* ====== Chips Vidas / Balas (creados por JS) ====== */
+#lives-hud,
+#ammo-hud{
+  position: fixed; top:18px; z-index:1000;
+  background: var(--panel-strong) !important;
+  border: 1px solid var(--panel-border) !important;
+  color: var(--bs-body-color);
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+  font-weight: 800; font-size: 14px !important;
+  letter-spacing: .2px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  backdrop-filter: saturate(160%) blur(8px);
+  -webkit-backdrop-filter: saturate(160%) blur(8px);
+}
+#lives-hud{ left:16px; }
+#ammo-hud{ right:16px; }
+#lives-hud .bi{ color: var(--bs-danger); margin-right:.5rem; }
+#ammo-hud .bi{ color: var(--bs-warning); margin-right:.5rem; }
+
+/* ====== Game Over (overlay que crea el JS) ====== */
+#game-over-overlay{
+  background: radial-gradient(80% 80% at 50% 50%, rgba(6,10,16,.95), rgba(0,0,0,.92)) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+#game-over-overlay h2{
+  font-size: 38px; margin: 0 0 10px 0;
+  text-shadow: 0 6px 24px rgba(0,0,0,.5);
+}
+#game-over-overlay p{ margin:0 0 22px 0; color: var(--muted); }
+
+/* Botón reiniciar (mismo id que usa el JS) */
+#btn-restart{
+  all: unset; cursor:pointer; user-select:none;
+  padding: 10px 18px; border-radius: 12px;
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  color: #001018; font-weight: 800; letter-spacing: .3px;
+  box-shadow: 0 12px 40px rgba(34,211,238,.35), inset 0 -2px 0 rgba(0,0,0,.25);
+  transform: translateY(0);
+  transition: transform .12s ease, filter .12s ease;
+}
+#btn-restart:hover{ filter: brightness(1.06); }
+#btn-restart:active{ transform: translateY(1px); }
+
+/* ====== Loading bar (elementos que inserta tu JS) ====== */
+#loading-bar{
+  background: linear-gradient(90deg, #22d3ee, #38bdf8, #22d3ee) !important;
+  background-size: 200% 100%;
+  animation: barFlow 1.2s linear infinite;
+}
+@keyframes barFlow{
+  0%{ background-position: 0% 0; } 100%{ background-position: 200% 0; }
+}
+#loading-text{ font-variant-numeric: tabular-nums; }
+
+/* ====== Ajustes menores ====== */
+.text-muted-400{ color:#a8b3c7 !important; }
